@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class UsernameAvailabilityChecker {
+class UsernameAvailabilityChecker {
 
     // username -> userId
     private HashMap<String, Integer> users = new HashMap<>();
@@ -8,7 +8,7 @@ public class UsernameAvailabilityChecker {
     // username -> attempt frequency
     private HashMap<String, Integer> attempts = new HashMap<>();
 
-    // check availability
+    // check if username is available
     public boolean checkAvailability(String username) {
 
         attempts.put(username, attempts.getOrDefault(username, 0) + 1);
@@ -16,13 +16,12 @@ public class UsernameAvailabilityChecker {
         return !users.containsKey(username);
     }
 
-    // register user
+    // register a new user
     public void registerUser(String username, int userId) {
-
         users.put(username, userId);
     }
 
-    // suggest alternatives
+    // suggest similar usernames
     public List<String> suggestAlternatives(String username) {
 
         List<String> suggestions = new ArrayList<>();
@@ -50,6 +49,9 @@ public class UsernameAvailabilityChecker {
 
         return most + " (" + max + " attempts)";
     }
+}
+
+public class Main {
 
     public static void main(String[] args) {
 
@@ -59,21 +61,21 @@ public class UsernameAvailabilityChecker {
         system.registerUser("john_doe", 1);
         system.registerUser("admin", 2);
 
-        System.out.println("checkAvailability(\"john_doe\") → " +
-                system.checkAvailability("john_doe"));
+        System.out.println("checkAvailability(\"john_doe\") → "
+                + system.checkAvailability("john_doe"));
 
-        System.out.println("checkAvailability(\"jane_smith\") → " +
-                system.checkAvailability("jane_smith"));
+        System.out.println("checkAvailability(\"jane_smith\") → "
+                + system.checkAvailability("jane_smith"));
 
-        System.out.println("suggestAlternatives(\"john_doe\") → " +
-                system.suggestAlternatives("john_doe"));
+        System.out.println("suggestAlternatives(\"john_doe\") → "
+                + system.suggestAlternatives("john_doe"));
 
         // simulate attempts
         system.checkAvailability("admin");
         system.checkAvailability("admin");
         system.checkAvailability("admin");
 
-        System.out.println("Most Attempted → " +
-                system.getMostAttempted());
+        System.out.println("Most Attempted → "
+                + system.getMostAttempted());
     }
 }
